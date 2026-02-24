@@ -1,0 +1,25 @@
+---
+description: Ultra-strict TypeScript rules — no any, no escape hatches
+globs: "**/*.ts"
+alwaysApply: false
+---
+
+# Strict TypeScript
+
+This project enforces the strictest possible TypeScript configuration.
+
+## Banned Patterns
+
+- **No `any`** — use precise types or generics. If truly polymorphic, use a bounded generic.
+- **No type assertions** (`as`) — prefer type guards, discriminated unions, or `satisfies`.
+- **No `@ts-ignore` / `@ts-expect-error`** — fix the type error instead.
+- **No `!` (non-null assertion)** — use narrowing or explicit null checks.
+- **No `unknown` as a return type** — always return a concrete type. `unknown` is acceptable only as an *input* parameter where the function validates and narrows it.
+
+## Preferred Patterns
+
+- Use `satisfies` to validate object shapes without widening.
+- Use discriminated unions (`{ ok: true; data: T } | { ok: false; error: E }`) over exceptions.
+- Use `readonly` on object properties and arrays by default.
+- Prefer `ReadonlyArray<T>` over `T[]` in function signatures.
+- Use explicit return types on all exported functions.

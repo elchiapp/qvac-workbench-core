@@ -1,0 +1,46 @@
+---
+description: Code style — small modules, clarity over cleverness, DHH-inspired
+alwaysApply: true
+---
+
+# Code Style
+
+Write code in the style of DHH: clear, direct, no unnecessary abstraction.
+
+## Module Size
+
+- **Hard limit: 200 lines per file.** If a file approaches this, split it.
+- Prefer files under 100 lines. Smaller is better.
+- One concept per file. A file named `health.service.ts` does health checks — nothing else.
+
+## Naming
+
+- Names should read like prose. `healthCheck`, not `hc`. `ServiceResult`, not `SvcRes`.
+- File names describe their content: `health.service.ts`, `health.command.ts`.
+- No abbreviations unless universally understood (`id`, `url`, `http`).
+
+## Functions
+
+- Keep functions short — ideally under 20 lines.
+- A function does one thing. If you need a comment to explain a section, extract it.
+- Prefer early returns over nested conditionals.
+- Always declare explicit return types on exported functions.
+
+## Structure
+
+- Flat over nested. Avoid deep directory hierarchies.
+- Group by feature, not by type (e.g., `health.service.ts` and `health.command.ts`, not `services/` full of unrelated things).
+- No god files, no utility dumping grounds. If `utils.ts` exists, it's a sign something needs a better home.
+
+## General
+
+- Clarity over cleverness. The reader should understand the code without context.
+- No premature abstraction. Write the concrete thing first. Extract only when a clear pattern emerges for the third time.
+- Fewer dependencies. Reach for the standard library and Bun builtins first.
+- Run `bun run check` (Biome) before considering code complete.
+
+## Git Hygiene
+
+- **No trace of Cursor in commits.** Commit messages, author fields, and diffs must never mention Cursor, AI, copilot, or any tooling. The git log should read as if a human wrote everything by hand.
+- Write commit messages as a developer would: concise, intentional, describing *what* and *why*.
+- Never use auto-generated commit messages. Always craft them manually.

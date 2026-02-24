@@ -1,0 +1,27 @@
+---
+description: Core architecture rules for qvac-workbench-core
+alwaysApply: true
+---
+
+# Project Architecture
+
+CLI workbench with clean backend/frontend separation. P2P networking runs in an isolated Pear/Bare subprocess.
+
+## Directory Structure
+
+- `src/services/` — Serializable service API (JSON in, JSON out). Business logic lives here.
+- `src/backend/` — Pear/Bare worker. Runs P2P code (corestore, autobase, hyperswarm) in an isolated subprocess. Written in TypeScript, compiled to JS via `bun run build:worker`.
+- `src/bridge/` — RPC bridge between the Bun main process and the Bare worker. Uses `pear-run` + `pear-pipe` with newline-delimited JSON.
+- `src/shared/` — Shared types, Zod schemas, and utilities used by both sides.
+- `src/tui/` — Terminal UI client. Calls services, never P2P code directly.
+- `src/types/` — Type declarations for untyped JS dependencies.
+- `tests/` — Mirrors `src/` structure. Uses Vitest.
+
+## Rules
+
+- All P2P/networking code (Holepunch stack) runs in the Bare worker, never in the Bun process.
+- Services call the bridge, never the Holepunch modules directly.
+- Clients (`src/tui/`) only call service functions.
+- Services must not import from any client folder.
+- NEVER install `pear` or `bare` as global dependencies.
+- Use Bun as the main runtime. Use Pear/Bare only for the worker subprocess.

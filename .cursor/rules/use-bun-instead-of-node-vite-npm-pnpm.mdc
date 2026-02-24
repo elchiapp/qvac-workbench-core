@@ -1,0 +1,30 @@
+---
+description: Use Bun as runtime and package manager. Use Vitest for testing.
+globs: "*.ts, *.tsx, *.js, *.jsx, package.json"
+alwaysApply: false
+---
+
+# Bun Runtime
+
+Use Bun as the runtime and package manager.
+
+- `bun run <script>` instead of `npm run` / `yarn run` / `pnpm run`
+- `bun install` instead of `npm install`
+- `bunx <pkg>` instead of `npx <pkg>`
+- `Bun.file()` over `node:fs` readFile/writeFile
+- `Bun.serve()` if we need an HTTP server (not express)
+- `Bun.$\`cmd\`` instead of execa
+- Bun auto-loads `.env` — do not use dotenv
+
+# Forbidden Global Installs
+
+**NEVER** install `pear` or `bare` as global dependencies (`npm i -g`, `bun add -g`, etc.). They must only be used as local project dependencies if needed at all.
+
+# Testing
+
+Use **Vitest** (not `bun test`) for testing:
+
+- `bun run test` → runs `vitest run`
+- `bun run test:watch` → runs `vitest` in watch mode
+- Import from `vitest`, not `bun:test`
+- Tests live in `tests/` mirroring `src/` structure

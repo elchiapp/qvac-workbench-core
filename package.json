@@ -1,0 +1,37 @@
+{
+  "name": "qvac-workbench-core",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "qvac": "./src/tui/index.ts"
+  },
+  "scripts": {
+    "build:worker": "bun build src/backend/worker.ts --outdir src/backend --target node --format esm --packages external",
+    "start": "bun run build:worker && bun run src/tui/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "bunx biome check .",
+    "check:fix": "bunx biome check --fix .",
+    "typecheck": "tsc --noEmit",
+    "demo": "bash scripts/demo-cluster.sh"
+  },
+  "dependencies": {
+    "autobase": "^7.25.1",
+    "b4a": "^1.8.0",
+    "bare-sidecar": "^0.3.0",
+    "compact-encoding": "^2.19.0",
+    "corestore": "^7.8.0",
+    "hyperbee": "^2.27.3",
+    "hyperswarm": "^4.17.0",
+    "vitest": "^4.0.18",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.4",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
