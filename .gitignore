@@ -6,8 +6,8 @@ out
 dist
 *.tgz
 
-# compiled worker (built from src/backend/worker.ts)
-src/backend/worker.js
+# compiled output (built from src/)
+dist/
 
 # code coverage
 coverage

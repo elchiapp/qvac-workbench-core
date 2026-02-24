@@ -7,7 +7,7 @@
     "qvac": "./src/tui/index.ts"
   },
   "scripts": {
-    "build:worker": "bun build src/backend/worker.ts --outdir src/backend --target node --format esm --packages external",
+    "build:worker": "bun build src/backend/worker.ts --outdir dist/backend --target node --format esm --packages external",
     "start": "bun run build:worker && bun run src/tui/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",

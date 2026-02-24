@@ -16,7 +16,7 @@ export function spawnWorker(): void {
     return;
   }
 
-  const workerPath = new URL("../backend/worker.js", import.meta.url).pathname;
+  const workerPath = new URL("../../dist/backend/worker.js", import.meta.url).pathname;
   sidecar = new Sidecar(workerPath);
   rpc = new PipeRpc(sidecar);
 
